@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0f14;
+  --fg: #e6edf3;
+  --muted: #9aa6b2;
+  --card: #0f141b;
+  --accent: #7c5cff;
+}
+
+html, body, #__next { height: 100%; }
+body {
+  color: var(--fg);
+  background: radial-gradient(1200px 600px at 70% -10%, rgba(124,92,255,0.15), transparent 60%),
+              radial-gradient(700px 500px at -10% 30%, rgba(0,200,255,0.12), transparent 60%),
+              var(--bg);
+  font-feature-settings: "ss01" on, "cv01" on;
+}
+.gradient-text {
+  background: linear-gradient(90deg, #7c5cff, #00d4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.card {
+  @apply bg-[color:var(--card)] rounded-2xl p-6 shadow-lg shadow-black/30;
+}
+.btn {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-xl font-medium transition;
+  background: linear-gradient(90deg, #7c5cff, #00d4ff);
+}
+.btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.link { @apply underline underline-offset-4 hover:no-underline; }
+input, textarea {
+  @apply w-full rounded-xl bg-transparent border border-white/10 px-4 py-2 outline-none focus:border-white/30;
+}
+.badge { @apply text-xs px-2 py-1 rounded-full border border-white/10; }
+nav a { @apply hover:opacity-80; }
